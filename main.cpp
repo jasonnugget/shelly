@@ -1,23 +1,34 @@
-#include <cstdlib>
 #include <iostream>
+#include <string>
+#include <vector>
 
-void lsh_loop() {
-    char* line;
-    char** args;
-    int status;
+int main() {
+    while (true) {
+        std::cout << "shelly>";
+        std::string line;
+        std::getline(std::cin, line);
 
-    do {
-        std::cout << ">";
-        line = lsh_read_line();
-        args = lsh_split_line(line);
-        status = lsh_lsh_execute(args);
+        std::vector<std::string> words;
+        std::string word;
+        for (char c: line) {
+            if(c == ' ' || c == '\t') {
+                if (!word.empty()) {
+                    words.push_back(word);
+                }
+
+                word.clear();
+                continue;
+            }
+            
+            word+= c;
+            if (word == "exit") {
+                return 0;
+            }
+        }
+
+        if (!word.empty()) {
+            words.push_back(word);
+            word.clear();
+        }
     }
-}
-
-
-int main(int argc, char** argv) {
-
-    lsh_loop();
-
-    return EXIT_SUCCESS;
 }
