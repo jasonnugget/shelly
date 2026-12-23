@@ -40,6 +40,5 @@ int main() {
 
         args.push_back(nullptr);
 
-
     }
 }
