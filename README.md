@@ -1,2 +1,2 @@
 ok i kind of resarted the whole thing, this is my own implementation but essentially the OS project was wayyyyy (wayyyyy)
-too prestigious, so im just going to learn while building precursors to it. this is a unix shell with some additional features, but for now i am just working on the main components and understanding how things work.
+too out of scope, so im just going to learn while building precursors to it. this is a unix shell with some additional features, but for now i am just working on the main components and understanding how things work.
